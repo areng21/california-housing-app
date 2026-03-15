@@ -66,7 +66,8 @@ model, X, X_test, y_test, y_pred, grid_search = train_model()
 # ── Metrics ──────────────────────────────────────────────────
 r2   = r2_score(y_test, y_pred)
 mse  = mean_squared_error(y_test, y_pred)
-rmse = mean_squared_error(y_test, y_pred, squared=False)
+from sklearn.metrics import root_mean_squared_error
+rmse = root_mean_squared_error(y_test, y_pred)
 
 st.subheader("Model Performance")
 col1, col2, col3, col4 = st.columns(4)
